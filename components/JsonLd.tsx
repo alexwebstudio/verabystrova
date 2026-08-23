@@ -54,9 +54,18 @@ export default function JsonLd() {
           addressCountry: "KZ",
         },
         areaServed: [
-          { "@type": "City", name: host.city },
-          { "@type": "Country", name: "Казахстан" },
-        ],
+          "Караганда",
+          "Темиртау",
+          "Шахтинск",
+          "Абай",
+          "Сарань",
+          "Шахан",
+          "Долинка",
+          "Астана",
+          "Алматы",
+        ]
+          .map((name) => ({ "@type": "City" as const, name }))
+          .concat([{ "@type": "City", name: "Казахстан" }]),
         founder: { "@id": `${url}/#person` },
         hasOfferCatalog: {
           "@type": "OfferCatalog",

@@ -97,7 +97,7 @@ export default function Gallery() {
             >
               <img
                 src={s.src}
-                alt={`Кадр с мероприятия ${i + 1}`}
+                alt={`Живой кадр с мероприятия Веры Быстровой — фото ${i + 1}`}
                 loading="lazy"
                 className="w-full h-full object-cover group-hover:scale-[1.05] transition-transform duration-[900ms] ease-out"
               />
@@ -179,7 +179,7 @@ export default function Gallery() {
           >
             <img
               src={SHOTS[active].src}
-              alt={`Кадр с мероприятия ${active + 1}`}
+              alt={`Живой кадр с мероприятия Веры Быстровой — фото ${active + 1}`}
               className="w-full max-h-[76vh] object-contain rounded-[14px]"
             />
             <figcaption className="text-paper/70 text-center mt-4 text-sm">

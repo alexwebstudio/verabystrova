@@ -93,7 +93,17 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="pt-8 border-t border-paper/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm">
+        {/* Юридические ссылки */}
+        <div className="pt-8 border-t border-paper/15 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm mb-6">
+          <a href="/privacy" className="ulink text-paper/70 hover:text-paper">
+            Политика конфиденциальности
+          </a>
+          <a href="/terms" className="ulink text-paper/70 hover:text-paper">
+            Пользовательское соглашение
+          </a>
+        </div>
+
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm">
           <p className="text-paper/50">
             © {year} {host.name} · Ведущая мероприятий
           </p>

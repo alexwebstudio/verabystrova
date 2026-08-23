@@ -49,6 +49,7 @@ export async function POST(req: Request) {
     (data.type ? `<b>Тип события:</b> ${esc(data.type)}\n` : "") +
     (data.guests ? `<b>Гостей:</b> ${esc(data.guests)}\n` : "") +
     (data.date ? `<b>Дата события:</b> ${esc(data.date)}\n` : "") +
+    (data.city ? `<b>Город:</b> ${esc(data.city)}\n` : "") +
     (data.contact ? `<b>Удобная связь:</b> ${esc(data.contact)}\n` : "") +
     (data.comment ? `<b>Комментарий:</b> ${esc(data.comment)}\n` : "") +
     `\n<i>${new Date().toLocaleString("ru-RU", { timeZone: "Asia/Almaty" })}</i>`;

@@ -2,12 +2,25 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import Link from "next/link";
 import { X, Check, Loader2, ArrowLeft } from "lucide-react";
 
 /* Patch 1.2 — вместо обычной формы: короткий квиз в 5 шагов */
 
 const EVENT_TYPES = ["Свадьба", "Юбилей", "Корпоратив", "Выпускной", "День рождения"];
 const GUESTS = ["До 30 гостей", "30–70 гостей", "70–150 гостей", "150+ гостей"];
+const CITIES = [
+  "Караганда",
+  "Темиртау",
+  "Шахтинск",
+  "Астана",
+  "Сарань",
+  "Абай",
+  "Шахан",
+  "Алматы",
+  "Долинка",
+  "Другое",
+];
 const CONTACT = ["WhatsApp", "Telegram", "Телефон"];
 
 type Status = "idle" | "sending" | "done" | "error";
@@ -29,12 +42,14 @@ export default function LeadModal({
     type: "",
     guests: "",
     date: "",
+    city: "",
+    cityOther: "",
     contact: "",
     name: "",
     phone: "",
   });
 
-  const TOTAL = 5;
+  const TOTAL = 6;
 
   useEffect(() => {
     if (isOpen) {
@@ -53,7 +68,7 @@ export default function LeadModal({
         setStatus("idle");
         setErrorMsg("");
         setStep(0);
-        setForm({ type: "", guests: "", date: "", contact: "", name: "", phone: "" });
+        setForm({ type: "", guests: "", date: "", city: "", cityOther: "", contact: "", name: "", phone: "" });
       }, 300);
       return () => clearTimeout(t);
     }
@@ -74,10 +89,14 @@ export default function LeadModal({
     setStep((s) => Math.max(s - 1, 0));
   };
 
-  const pick = (key: "type" | "guests" | "contact") => (value: string) => {
-    setForm((f) => ({ ...f, [key]: value }));
-    setTimeout(next, 220); // короткая пауза, чтобы выбор успел «подсветиться»
-  };
+  const pick =
+    (key: "type" | "guests" | "contact" | "city") =>
+    (value: string) => {
+      setForm((f) => ({ ...f, [key]: value }));
+      // «Другое» требует ручного ввода города — не проматываем шаг автоматически
+      if (key === "city" && value === "Другое") return;
+      setTimeout(next, 220); // короткая пауза, чтобы выбор успел «подсветиться»
+    };
 
   async function submit() {
     if (form.name.trim().length < 2 || form.phone.replace(/\D/g, "").length < 7) {
@@ -88,10 +107,12 @@ export default function LeadModal({
     setStatus("sending");
     setErrorMsg("");
     try {
+      const cityValue =
+        form.city === "Другое" ? form.cityOther.trim() : form.city;
       const res = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, city: cityValue }),
       });
       const json = await res.json();
       if (json.ok) {
@@ -121,6 +142,7 @@ export default function LeadModal({
         "Какое мероприятие планируется?",
         "Планируемое количество гостей",
         "Дата мероприятия",
+        "В каком городе праздник?",
         "Как удобнее связаться?",
         "Куда прислать ответ?",
       ][step],
@@ -274,6 +296,46 @@ export default function LeadModal({
 
                       {step === 3 && (
                         <div className="space-y-3">
+                          <div className="grid grid-cols-2 gap-3">
+                            {CITIES.map((c) => (
+                              <button
+                                key={c}
+                                className="quiz-opt"
+                                data-active={form.city === c}
+                                onClick={() => pick("city")(c)}
+                              >
+                                <span className="quiz-dot" />
+                                {c}
+                              </button>
+                            ))}
+                          </div>
+
+                          {/* Поле появляется только при выборе «Другое» */}
+                          {form.city === "Другое" && (
+                            <div className="pt-1">
+                              <input
+                                className={field}
+                                placeholder="Введите город"
+                                value={form.cityOther}
+                                onChange={(e) =>
+                                  setForm((f) => ({ ...f, cityOther: e.target.value }))
+                                }
+                                autoFocus
+                              />
+                              <button
+                                className="btn btn-primary w-full justify-center mt-6 disabled:opacity-50"
+                                onClick={next}
+                                disabled={form.cityOther.trim().length < 2}
+                              >
+                                Дальше
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                      )}
+
+                      {step === 4 && (
+                        <div className="space-y-3">
                           {CONTACT.map((c) => (
                             <button
                               key={c}
@@ -288,7 +350,7 @@ export default function LeadModal({
                         </div>
                       )}
 
-                      {step === 4 && (
+                      {step === 5 && (
                         <div>
                           <div className="space-y-5">
                             <input
@@ -329,9 +391,23 @@ export default function LeadModal({
                               "Отправить заявку"
                             )}
                           </button>
-                          <p className="text-muted/70 text-xs text-center mt-4">
-                            Нажимая кнопку, вы соглашаетесь на обработку
-                            персональных данных.
+                          <p className="text-muted/80 text-xs text-center mt-4 leading-relaxed">
+                            Нажимая кнопку, вы соглашаетесь с условиями обработки
+                            персональных данных{" "}
+                            <Link
+                              href="/privacy"
+                              className="underline underline-offset-2 hover:text-ink"
+                            >
+                              Политикой конфиденциальности
+                            </Link>{" "}
+                            и{" "}
+                            <Link
+                              href="/terms"
+                              className="underline underline-offset-2 hover:text-ink"
+                            >
+                              Пользовательским соглашением
+                            </Link>
+                            .
                           </p>
                         </div>
                       )}

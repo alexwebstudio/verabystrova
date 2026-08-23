@@ -121,14 +121,14 @@ export default function About() {
               <div className="ab-photo group relative overflow-hidden rounded-[16px] aspect-[4/5]">
                 <img
                   src="/portrait-about-1.webp"
-                  alt="Вера Быстрова"
+                  alt="Ведущая Вера Быстрова на свадебном вечере в Караганде"
                   className="w-full h-[112%] object-cover"
                 />
               </div>
               <div className="ab-photo group relative overflow-hidden rounded-[16px] aspect-[3/5] mt-10">
                 <img
                   src="/portrait-about-2.webp"
-                  alt="На мероприятии"
+                  alt="Вера Быстрова ведёт праздник — живые эмоции гостей"
                   className="w-full h-[112%] object-cover"
                 />
               </div>

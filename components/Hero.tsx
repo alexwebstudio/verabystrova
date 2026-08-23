@@ -93,7 +93,7 @@ export default function Hero() {
             <div className="hero-photo-mask relative overflow-hidden rounded-[16px] aspect-[3/3.1] sm:aspect-[3/4] lg:aspect-[3/4.3] max-w-[420px] sm:max-w-[500px] w-full mx-auto lg:mx-0 ring-1 ring-paper/10">
               <img
                 src="/portrait-hero.webp"
-                alt="Вера Быстрова"
+                alt="Вера Быстрова — ведущая и режиссёр мероприятий в Караганде"
                 className="hero-photo-img w-full h-full object-cover"
               />
             </div>
@@ -126,11 +126,18 @@ export default function Hero() {
             </div>
 
             <h1 className="name-mega select-none lg:pl-15">
-              <span className="hero-l block text-accent text-[clamp(3.2rem,13vw,8rem)] leading-[0.9]">
-                Вера
+              {/* Ключевая фраза для поиска и скринридеров, визуально скрыта */}
+              <span className="sr-only">
+                Вера Быстрова — ведущая мероприятий в Караганде: свадьбы,
+                юбилеи, корпоративы и дни рождения
               </span>
-              <span className="hero-l block text-paper text-[clamp(3.2rem,13vw,8rem)] leading-[0.82] -mt-1">
-                Быстрова
+              <span aria-hidden="true">
+                <span className="hero-l block text-accent text-[clamp(3.2rem,13vw,8rem)] leading-[0.9]">
+                  Вера
+                </span>
+                <span className="hero-l block text-paper text-[clamp(3.2rem,13vw,8rem)] leading-[0.82] -mt-1">
+                  Быстрова
+                </span>
               </span>
             </h1>
 

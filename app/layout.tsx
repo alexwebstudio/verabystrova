@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import "@fontsource-variable/comfortaa";
 import "./globals.css";
 import SmoothScroll from "@/providers/SmoothScroll";
@@ -10,7 +11,7 @@ const { url, host } = siteConfig;
 
 const TITLE = "Вера Быстрова — ведущая мероприятий в Караганде";
 const DESCRIPTION =
-  "Ведущая и режиссёр праздников в Караганде. Свадьбы, юбилеи, корпоративы, выпускные — программа под ваш повод. 15 лет опыта, выезд по Казахстану.";
+  "Вера Быстрова — ведущая мероприятий в Караганде: свадьбы, юбилеи, корпоративы, дни рождения и выпускные под авторскую программу. 15 лет опыта, выезд по региону — Темиртау, Шахтинск, Абай, Сарань, а также Астана и Алматы.";
 
 export const metadata: Metadata = {
   /*
@@ -28,14 +29,24 @@ export const metadata: Metadata = {
 
   keywords: [
     "ведущая мероприятий",
-    "ведущая на свадьбу",
-    "ведущая корпоративов",
-    "ведущая юбилеев",
-    "ведущая праздников",
-    "организация мероприятий",
-    "Вера Быстрова ведущая",
+    "ведущая мероприятий Караганда",
     "ведущая Караганда",
-    "тамада Караганда",
+    "ведущая на свадьбу Караганда",
+    "ведущая на юбилей Караганда",
+    "ведущая на день рождения Караганда",
+    "ведущая на корпоратив",
+    "ведущая на свадьбу",
+    "ведущая на юбилей",
+    "ведущая на день рождения",
+    "ведущая праздников",
+    "ведущая мероприятий Темиртау",
+    "ведущая мероприятий Шахтинск",
+    "ведущая мероприятий Абай",
+    "ведущая мероприятий Сарань",
+    "ведущая мероприятий Шахан",
+    "ведущая мероприятий Астана",
+    "ведущая мероприятий Алматы",
+    "Вера Быстрова ведущая",
   ],
 
   authors: [{ name: host.name }],
@@ -113,6 +124,30 @@ export default function RootLayout({
         <JsonLd />
       </head>
       <body>
+        {/* Yandex.Metrika counter — код предоставлен заказчиком, не изменять */}
+        <Script id="yandex-metrika" strategy="afterInteractive">
+          {`
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=111860598', 'ym');
+
+    ym(111860598, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+          `}
+        </Script>
+        <noscript>
+          <div>
+            <img
+              src="https://mc.yandex.ru/watch/111860598"
+              style={{ position: "absolute", left: "-9999px" }}
+              alt=""
+            />
+          </div>
+        </noscript>
+        {/* /Yandex.Metrika counter */}
+
         <SmoothScroll>
           <ModalProvider>{children}</ModalProvider>
         </SmoothScroll>

@@ -92,7 +92,7 @@ export default function Services() {
             >
               <img
                 src={it.img}
-                alt={it.title}
+                alt={`Ведущая на ${it.title.toLowerCase()} в Караганде — Вера Быстрова`}
                 className="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-[900ms] ease-out"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/25 to-espresso/5" />
