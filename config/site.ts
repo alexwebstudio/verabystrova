@@ -44,7 +44,7 @@ export const siteConfig = {
   // Подвал — веб-студия
   studio: {
     name: "AlexWebStudio",
-    url: "https://alexwebstudio.netlify.app",
+    url: "https://alexwebstudio.ru",
     telegram: "https://t.me/sanyamaster200",
     telegramLabel: "@sanyamaster200",
   },
